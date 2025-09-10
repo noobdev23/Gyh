@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 Financial Calculators</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        .card {
+            background-color: #161b22;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .input-field, .select-field {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 0.375rem;
+            padding: 0.75rem;
+            color: #c9d1d9;
+            width: 100%;
+        }
+        .btn-primary {
+            background-color: #238636;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #2ea043;
+        }
+        .table-header {
+            background-color: #21262d;
+            border-bottom: 2px solid #30363d;
+        }
+        .stock-row:hover {
+            cursor: pointer;
+            background-color: #21262d;
+        }
+        .info-card {
+            background-color: #161b22;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.375rem;
+            transition: background-color 0.3s;
+            background-color: #2d3748;
+        }
+        .tab-button.active {
+            background-color: #238636;
+            color: white;
+        }
+        .calculator-card {
+            background-color: #161b22;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #c9d1d9;
+            margin-bottom: 0.5rem;
+        }
+        .input-field-calc {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid #30363d;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-size: 1rem;
+        }
+        .btn-calculate {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            color: white;
+            background-color: #238636; /* Changed to green */
+            transition: background-color 0.2s;
+        }
+        .btn-calculate:hover {
+            background-color: #2ea043; /* Darker green on hover */
+        }
+        .result-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            background-color: #21262d;
+            text-align: center;
+            font-weight: 700;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 p-8">
+    <div class="container mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-green-500">20 Financial Calculators</h1>
+            <p class="mt-2 text-gray-400 text-lg">A comprehensive set of tools for fundamental analysis, crypto, and personal finance.</p>
+        </header>
+
+        <!-- Financial Calculators Section -->
+        <div id="calculatorSection" class="tab-content">
+            <div class="card">
+                <h2 class="text-2xl font-semibold mb-6 text-gray-200">Select a Calculator</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-8">
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="d2e-calc">D/E Ratio</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="pe-calc">P/E Ratio</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="pb-calc">P/B Ratio</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="cr-calc">Current Ratio</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="roe-calc">ROE</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="dcf-calc">DCF</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="graham-calc">Graham's Formula</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="ddm-calc">DDM</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="fv-calc">Future Value</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="cagr-calc">CAGR</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="roi-calc">Crypto ROI</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="mining-calc">Mining Profit</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="apy-calc">APY/APR</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="dca-calc">DCA</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="staking-calc">Staking</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="sip-calc">SIP</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="lumpsum-calc">Lumpsum</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="si-calc">Simple Interest</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="ci-calc">Compound Interest</button>
+                    <button class="calculator-tab-button bg-gray-700 text-white p-2 rounded" data-target="emi-calc">Loan EMI</button>
+                </div>
+                
+                <div id="d2e-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Debt to Equity Ratio</h3>
+                    <p class="text-gray-400 mb-4 text-center">This ratio is used to measure a company's financial leverage and indicates how much of a company's financing is done through debt versus its own capital. A higher ratio generally means the company is using more debt to finance its assets, which can be a higher risk.</p>
+                    <div class="input-group">
+                        <label for="liabilities" class="input-label">Total Liabilities ($):</label>
+                        <input type="number" id="liabilities" class="input-field-calc" placeholder="Enter total liabilities">
+                    </div>
+                    <div class="input-group">
+                        <label for="equity" class="input-label">Total Shareholders' Equity ($):</label>
+                        <input type="number" id="equity" class="input-field-calc" placeholder="Enter total shareholders' equity">
+                    </div>
+                    <button id="calculateBtn-d2e" class="btn-calculate">Calculate Ratio</button>
+                    <div id="result-d2e" class="result-display">Debt to Equity Ratio: 0.00:1</div>
+                </div>
+
+                <div id="pe-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">P/E Ratio</h3>
+                    <p class="text-gray-400 mb-4 text-center">The Price-to-Earnings (P/E) ratio is a valuation tool that compares a company's current share price to its earnings per share. It helps investors determine if a stock is overvalued, undervalued, or fairly valued. A high P/E ratio can indicate high growth expectations, while a low P/E might suggest the stock is a bargain.</p>
+                    <div class="input-group">
+                        <label for="pe-price" class="input-label">Current Share Price ($):</label>
+                        <input type="number" id="pe-price" class="input-field-calc" placeholder="Enter price">
+                    </div>
+                    <div class="input-group">
+                        <label for="pe-eps" class="input-label">Earnings Per Share ($):</label>
+                        <input type="number" id="pe-eps" class="input-field-calc" placeholder="Enter EPS">
+                    </div>
+                    <button id="calculateBtn-pe" class="btn-calculate">Calculate Ratio</button>
+                    <div id="result-pe" class="result-display">P/E Ratio: 0.00</div>
+                </div>
+
+                <div id="pb-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">P/B Ratio</h3>
+                    <p class="text-gray-400 mb-4 text-center">The Price-to-Book (P/B) ratio compares a company's market value to its book value. It's a key metric for value investors to identify if a stock is trading at a discount or premium relative to the value of its assets. A low P/B ratio can signal an undervalued stock.</p>
+                    <div class="input-group">
+                        <label for="pb-price" class="input-label">Current Share Price ($):</label>
+                        <input type="number" id="pb-price" class="input-field-calc" placeholder="Enter price">
+                    </div>
+                    <div class="input-group">
+                        <label for="pb-bookvalue" class="input-label">Book Value Per Share ($):</label>
+                        <input type="number" id="pb-bookvalue" class="input-field-calc" placeholder="Enter book value">
+                    </div>
+                    <button id="calculateBtn-pb" class="btn-calculate">Calculate Ratio</button>
+                    <div id="result-pb" class="result-display">P/B Ratio: 0.00</div>
+                </div>
+
+                <div id="cr-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Current Ratio</h3>
+                    <p class="text-gray-400 mb-4 text-center">The Current Ratio is a key liquidity metric used to determine a company's ability to pay off its short-term liabilities with its short-term assets. A ratio greater than one indicates that the company has more current assets than liabilities, suggesting it is in good financial health.</p>
+                    <div class="input-group">
+                        <label for="cr-assets" class="input-label">Current Assets ($):</label>
+                        <input type="number" id="cr-assets" class="input-field-calc" placeholder="Enter current assets">
+                    </div>
+                    <div class="input-group">
+                        <label for="cr-liabilities" class="input-label">Current Liabilities ($):</label>
+                        <input type="number" id="cr-liabilities" class="input-field-calc" placeholder="Enter current liabilities">
+                    </div>
+                    <button id="calculateBtn-cr" class="btn-calculate">Calculate Ratio</button>
+                    <div id="result-cr" class="result-display">Current Ratio: 0.00</div>
+                </div>
+
+                <div id="roe-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Return on Equity (ROE)</h3>
+                    <p class="text-gray-400 mb-4 text-center">ROE is a measure of a company's profitability in relation to its shareholders' equity. It helps investors understand how efficiently a company is using capital to generate profits. A high ROE often indicates a well-managed and profitable business.</p>
+                    <div class="input-group">
+                        <label for="roe-profit" class="input-label">Net Profit ($):</label>
+                        <input type="number" id="roe-profit" class="input-field-calc" placeholder="Enter net profit">
+                    </div>
+                    <div class="input-group">
+                        <label for="roe-equity" class="input-label">Shareholders' Equity ($):</label>
+                        <input type="number" id="roe-equity" class="input-field-calc" placeholder="Enter equity">
+                    </div>
+                    <button id="calculateBtn-roe" class="btn-calculate">Calculate ROE</button>
+                    <div id="result-roe" class="result-display">ROE: 0.00%</div>
+                </div>
+                
+                <div id="dcf-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Discounted Cash Flow (DCF)</h3>
+                    <p class="text-gray-400 mb-4 text-center">DCF is a valuation method used to estimate the value of a company based on its projected future cash flows. It helps investors determine the intrinsic value of a company, which can then be compared to its current market price to see if the stock is undervalued or overvalued.</p>
+                    <div class="input-group">
+                        <label for="dcf-cashflow" class="input-label">Cash Flow ($):</label>
+                        <input type="number" id="dcf-cashflow" class="input-field-calc" placeholder="Enter cash flow">
+                    </div>
+                    <div class="input-group">
+                        <label for="dcf-growth" class="input-label">Growth Rate (%):</label>
+                        <input type="number" id="dcf-growth" class="input-field-calc" placeholder="Enter growth rate">
+                    </div>
+                    <div class="input-group">
+                        <label for="dcf-discount" class="input-label">Discount Rate (%):</label>
+                        <input type="number" id="dcf-discount" class="input-field-calc" placeholder="Enter discount rate">
+                    </div>
+                    <button id="calculateBtn-dcf" class="btn-calculate">Calculate DCF</button>
+                    <div id="result-dcf" class="result-display">DCF: $0.00</div>
+                </div>
+
+                <div id="graham-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Graham's Formula</h3>
+                    <p class="text-gray-400 mb-4 text-center">Benjamin Graham's Formula is a classic valuation tool for determining the intrinsic value of a stock. It provides a simple, quantitative way to assess if a company is a good investment based on its earnings per share, expected growth rate, and a fixed bond yield, which reflects a fair market rate of return.</p>
+                    <div class="input-group">
+                        <label for="graham-eps" class="input-label">EPS ($):</label>
+                        <input type="number" id="graham-eps" class="input-field-calc" placeholder="Enter EPS">
+                    </div>
+                    <div class="input-group">
+                        <label for="graham-growth" class="input-label">Growth Rate (%):</label>
+                        <input type="number" id="graham-growth" class="input-field-calc" placeholder="Enter growth rate">
+                    </div>
+                    <div class="input-group">
+                        <label for="graham-yield" class="input-label">AAA Corporate Bond Yield (%):</label>
+                        <input type="number" id="graham-yield" class="input-field-calc" placeholder="Enter yield">
+                    </div>
+                    <button id="calculateBtn-graham" class="btn-calculate">Calculate Value</button>
+                    <div id="result-graham" class="result-display">Intrinsic Value: $0.00</div>
+                </div>
+
+                <div id="ddm-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Dividend Discount Model (DDM)</h3>
+                    <p class="text-gray-400 mb-4 text-center">The DDM is a valuation method used to estimate the value of a stock based on the present value of its future dividend payments. It is particularly useful for valuing companies that pay regular dividends and is a popular method for investors who rely on passive income from their holdings.</p>
+                    <div class="input-group">
+                        <label for="ddm-dividend" class="input-label">Next Year's Dividend ($):</label>
+                        <input type="number" id="ddm-dividend" class="input-field-calc" placeholder="Enter next dividend">
+                    </div>
+                    <div class="input-group">
+                        <label for="ddm-rate" class="input-label">Required Rate of Return (%):</label>
+                        <input type="number" id="ddm-rate" class="input-field-calc" placeholder="Enter rate of return">
+                    </div>
+                    <div class="input-group">
+                        <label for="ddm-growth" class="input-label">Dividend Growth Rate (%):</label>
+                        <input type="number" id="ddm-growth" class="input-field-calc" placeholder="Enter growth rate">
+                    </div>
+                    <button id="calculateBtn-ddm" class="btn-calculate">Calculate Value</button>
+                    <div id="result-ddm" class="result-display">Intrinsic Value: $0.00</div>
+                </div>
+                
+                <div id="fv-calc" class="calculator-content hidden">
+                    <h3 class="text-xl font-bold text-center mb-6 text-green-500">Future Value</h3>
+                    <p class="text-gray-400 mb-4 text-center">The Future Value (FV) calculator helps you determine what an investment will be worth at a specific point in the future. It's an essential tool for financial planning, allowing you to project the growth of your investments over time based on a constant rate of return.</p>
+                    <div class="input-group">
+                        <label for="fv-principal" class="input-label">Principal Amount ($):</label>
+                        <input type="number" id="fv-principal" class="input-field-calc" placeholder="Enter principal">
+                    </div>
+                    <div class="input-group">
+                        <label for="fv-rate" class="input-label">Annual Rate (%):</label>
+                        <input type="number" id="fv-rate" class="input-field-calc" placeholder="Enter rate">
+                    </div>
+                    <div class="input-group">
+                     
